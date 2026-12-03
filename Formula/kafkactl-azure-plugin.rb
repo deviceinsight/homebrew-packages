@@ -5,48 +5,42 @@
 class KafkactlAzurePlugin < Formula
   desc "Azure Plugin for kafkactl"
   homepage "https://www.device-insight.com/"
-  version "1.3.1"
+  version "1.4.0"
 
   depends_on "kafkactl"
 
   on_macos do
-    on_intel do
-      url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.3.1/kafkactl-azure-plugin_1.3.1_darwin_amd64.tar.gz"
-      sha256 "80d027b507f37c4a20e6023941acf4523ba7484afaa1e8050f9f33e468076c02"
+    if Hardware::CPU.intel?
+      url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.4.0/kafkactl-azure-plugin_1.4.0_darwin_amd64.tar.gz"
+      sha256 "cab5ee65f1758cfa0e586814384f9e918b599497a3ae9bb9ad0db2792f63eb53"
 
-      def install
+      define_method(:install) do
         bin.install "kafkactl-azure-plugin"
       end
     end
-    on_arm do
-      url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.3.1/kafkactl-azure-plugin_1.3.1_darwin_arm64.tar.gz"
-      sha256 "8c8c92587ab096325b3e0eab7ae7ae9eb5248b796f71b417b3c90380c2df4bb0"
+    if Hardware::CPU.arm?
+      url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.4.0/kafkactl-azure-plugin_1.4.0_darwin_arm64.tar.gz"
+      sha256 "4bc4ed4b20e3327f5b9e54e3e3f43272df4e045a48a913e75aa22148973faf0c"
 
-      def install
+      define_method(:install) do
         bin.install "kafkactl-azure-plugin"
       end
     end
   end
 
   on_linux do
-    on_intel do
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.3.1/kafkactl-azure-plugin_1.3.1_linux_amd64.tar.gz"
-        sha256 "fb4e824c2cfe8ef049b7c4097901abcdfd883dc439adbbbb796f41c8088a0c36"
-
-        def install
-          bin.install "kafkactl-azure-plugin"
-        end
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.4.0/kafkactl-azure-plugin_1.4.0_linux_amd64.tar.gz"
+      sha256 "145199c29cb5a3ba7a70da2642393e3d5af2ceb8e5bcdc41e6c89364131924c6"
+      define_method(:install) do
+        bin.install "kafkactl-azure-plugin"
       end
     end
-    on_arm do
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.3.1/kafkactl-azure-plugin_1.3.1_linux_arm64.tar.gz"
-        sha256 "bd305705278a91fa96672b7b5228526cb55745fb08edb847997321ae8852bd54"
-
-        def install
-          bin.install "kafkactl-azure-plugin"
-        end
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.4.0/kafkactl-azure-plugin_1.4.0_linux_arm64.tar.gz"
+      sha256 "ea2c3e3c8ee92b6952a5c00e42264d446f93c185ae3e654ad7ee0696060960bc"
+      define_method(:install) do
+        bin.install "kafkactl-azure-plugin"
       end
     end
   end
