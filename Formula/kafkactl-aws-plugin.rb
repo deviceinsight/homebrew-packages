@@ -5,48 +5,42 @@
 class KafkactlAwsPlugin < Formula
   desc "AWS Plugin for kafkactl"
   homepage "https://www.device-insight.com/"
-  version "1.3.1"
+  version "1.4.0"
 
   depends_on "kafkactl"
 
   on_macos do
-    on_intel do
-      url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.3.1/kafkactl-aws-plugin_1.3.1_darwin_amd64.tar.gz"
-      sha256 "16af2da685a33c2b282c91168dea0756b596e46966157debb02bf3377a570ac6"
+    if Hardware::CPU.intel?
+      url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.4.0/kafkactl-aws-plugin_1.4.0_darwin_amd64.tar.gz"
+      sha256 "9fb23b91c8f82cdb961696fa2d41a283c9f2f783ba79a164c83a8485e5e65ecf"
 
-      def install
+      define_method(:install) do
         bin.install "kafkactl-aws-plugin"
       end
     end
-    on_arm do
-      url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.3.1/kafkactl-aws-plugin_1.3.1_darwin_arm64.tar.gz"
-      sha256 "43967746152d7a95e027f2a67446699a48cdd418bfe0eccd7d0111eec88d525c"
+    if Hardware::CPU.arm?
+      url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.4.0/kafkactl-aws-plugin_1.4.0_darwin_arm64.tar.gz"
+      sha256 "0c40e842a2090280bb04262b365b411927e4bfa9df039dcf4e51e3f715c3f07b"
 
-      def install
+      define_method(:install) do
         bin.install "kafkactl-aws-plugin"
       end
     end
   end
 
   on_linux do
-    on_intel do
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.3.1/kafkactl-aws-plugin_1.3.1_linux_amd64.tar.gz"
-        sha256 "e98f03b5cd3c2498656552dae2394eb821230b7a360397f8b60e321826d7e791"
-
-        def install
-          bin.install "kafkactl-aws-plugin"
-        end
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.4.0/kafkactl-aws-plugin_1.4.0_linux_amd64.tar.gz"
+      sha256 "4d59bbfb289e24e739439c56f4c3b7217bc4166f3ce380aaca5036c21bd0e13e"
+      define_method(:install) do
+        bin.install "kafkactl-aws-plugin"
       end
     end
-    on_arm do
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.3.1/kafkactl-aws-plugin_1.3.1_linux_arm64.tar.gz"
-        sha256 "037aec68858c9af45c44bc32fb98ee981d6ed874d15a84329bc3ea225f4e36b7"
-
-        def install
-          bin.install "kafkactl-aws-plugin"
-        end
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/deviceinsight/kafkactl-plugins/releases/download/v1.4.0/kafkactl-aws-plugin_1.4.0_linux_arm64.tar.gz"
+      sha256 "0e5d7e2344278f16bbae2d5af73f8f70533930c73bdddd0018f5ae7d58269227"
+      define_method(:install) do
+        bin.install "kafkactl-aws-plugin"
       end
     end
   end
